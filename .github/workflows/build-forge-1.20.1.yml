@@ -1,0 +1,51 @@
+name: Build Forge 1.20.1
+
+on:
+  push:
+    branches:
+      - forge-1.20.1
+    paths-ignore:
+      - 'README.md'
+      - 'README-FORGE.md'
+      - '**.md'
+  pull_request:
+    branches:
+      - forge-1.20.1
+  workflow_dispatch:   # Bisa dijalankan manual dari tab Actions
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle          # Cache Gradle otomatis
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build with Gradle
+        run: ./gradlew clean build --no-daemon --console=plain
+
+      - name: Upload built JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: interframe-forge-1.20.1
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-dev.jar
+            !build/libs/*-javadoc.jar
+          if-no-files-found: error
