@@ -1,0 +1,46 @@
+modLoader="javafml"
+loaderVersion="[45,)"
+license="MIT"
+
+[[mods]]
+modId="interframe"
+version="${version}"
+displayName="Interframe"
+authors="falling_cloud"
+logoFile="assets/interframe/icon.png"
+description='''
+AI frame generation for Minecraft. Captures each finished frame and synthesises in-between frames to
+raise the perceived frame rate and smooth motion. Layered, graceful-degradation synthesiser: an
+always-correct cross-blend, a rotational motion-reprojection ("timewarp") for the common mouse-look case,
+and an optional neural RIFE backend (ONNX Runtime) for true learned interpolation. Configure it from
+Sodium's video settings (also rendered by Reese's Sodium Options). Composes with Sodium, Iris and Foveate.
+'''
+
+[[dependencies.interframe]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="CLIENT"
+
+# Optional integrations
+[[dependencies.interframe]]
+modId="sodium"
+mandatory=false
+versionRange="[0.8,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.interframe]]
+modId="iris"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.interframe]]
+modId="foveate"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="CLIENT"
