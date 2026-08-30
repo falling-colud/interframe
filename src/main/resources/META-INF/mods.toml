@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[45,)"
+loaderVersion="[43,)"
 license="MIT"
 
 [[mods]]
@@ -16,31 +16,42 @@ and an optional neural RIFE backend (ONNX Runtime) for true learned interpolatio
 Sodium's video settings (also rendered by Reese's Sodium Options). Composes with Sodium, Iris and Foveate.
 '''
 
+[[mixins]]
+config="interframe.mixins.json"
+
+[[dependencies.interframe]]
+modId="forge"
+type="required"
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
+
 [[dependencies.interframe]]
 modId="minecraft"
-mandatory=true
+type="required"
 versionRange="[1.20.1,1.21)"
 ordering="NONE"
 side="CLIENT"
 
-# Optional integrations
+# Required only for the in-game config page; frame generation works without it (edit interframe.json).
 [[dependencies.interframe]]
 modId="sodium"
-mandatory=false
-versionRange="[0.8,)"
+type="optional"
+versionRange="[0.5.8,)"
 ordering="AFTER"
 side="CLIENT"
 
 [[dependencies.interframe]]
 modId="iris"
-mandatory=false
+type="optional"
 versionRange="*"
 ordering="AFTER"
 side="CLIENT"
 
+# Not a dependency, but capture must run after Foveate's VRS pass composites — load Interframe after it.
 [[dependencies.interframe]]
 modId="foveate"
-mandatory=false
+type="optional"
 versionRange="*"
 ordering="AFTER"
 side="CLIENT"
